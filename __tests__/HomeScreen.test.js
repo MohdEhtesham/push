@@ -1,37 +1,34 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
-import { Provider } from 'react-redux';
-import { store } from '../src/store';
-import HomeScreen from '../src/screens/HomeScreen';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AppProvider } from '../src/islamic/AppContext';
+import { translate } from '../src/islamic/i18n';
+import HomeScreen from '../src/islamic/screens/HomeScreen';
 
-const mockNavigation = {
-  navigate: jest.fn(),
-};
+const t = key => translate('en', key);
 
 describe('HomeScreen', () => {
-  it('renders device information section', async () => {
-    const { getByText } = render(
-      <Provider store={store}>
-        <HomeScreen navigation={mockNavigation} />
-      </Provider>
+  let navigation;
+  beforeEach(async () => {
+    jest.spyOn(global, 'fetch').mockRejectedValue(new Error('offline'));
+    navigation = { navigate: jest.fn() };
+    render(
+      <AppProvider>
+        <HomeScreen navigation={navigation} />
+      </AppProvider>,
     );
-
-    await waitFor(() => {
-      expect(getByText('Device Information')).toBeTruthy();
-      expect(getByText('Notifications')).toBeTruthy();
-      expect(getByText('API Data')).toBeTruthy();
-    });
+    await act(async () => {});
   });
+  afterEach(() => jest.restoreAllMocks());
 
-  it('displays battery information', async () => {
-    const { getByText } = render(
-      <Provider store={store}>
-        <HomeScreen navigation={mockNavigation} />
-      </Provider>
-    );
-
-    await waitFor(() => {
-      expect(getByText('Battery')).toBeTruthy();
-    });
+  it.each([
+    ['prayerTimes', 'Prayer'],
+    ['duas', 'Duas'],
+    ['hadith', 'HadithBooks'],
+    ['qibla', 'Qibla'],
+    ['tasbih', 'Tasbih'],
+    ['names', 'Names'],
+  ])('opens %s', (title, page) => {
+    fireEvent.press(screen.getAllByText(t(title))[0]);
+    expect(navigation.navigate).toHaveBeenCalledWith(page);
   });
 });

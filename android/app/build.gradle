@@ -108,9 +108,24 @@ android {
     }
 }
 
+// RootEncoder and the ktor it uses are built with Kotlin 2.3, and bring its standard library;
+// React Native 0.81 builds this app with Kotlin 2.1, which reads their metadata with this flag.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+}
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    // Quran recitation player (RecitationPlayerModule): ExoPlayer with a disk cache.
+    implementation("androidx.media3:media3-exoplayer:1.8.0")
+    implementation("androidx.media3:media3-datasource:1.8.0")
+    implementation("androidx.media3:media3-database:1.8.0")
+    // Live to YouTube from the app (LiveStreamModule): RootEncoder, Apache 2.0, RTMP(S) client
+    // with hardware H.264/AAC encoders.
+    implementation("com.github.pedroSG94.RootEncoder:library:2.8.2")
+    // The Hindi voice on the phone (PocketTts): ONNX Runtime, MIT licence.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 implementation platform('com.google.firebase:firebase-bom:32.2.0')
   implementation 'com.google.firebase:firebase-messaging'
     if (hermesEnabled.toBoolean()) {

@@ -7,6 +7,24 @@
   <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<!-- Keeps Wi-Fi and the CPU awake while the recitation plays. -->
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<!-- The live stream tells a lost internet connection from YouTube refusing the stream. -->
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!-- Keeps the live recitation running when a call or another app comes in front (StageService). -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+<!-- Screen live: copying the screen, and the sound apps play (Android counts that as audio
+     recording; the microphone itself is never used). -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<!-- Screen live: Do Not Disturb while it runs, so notifications stay off the live (QuietMode). -->
+<uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+<!-- Prayer reminders (PrayerAlarms): on time to the minute, and set again after a restart. -->
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
   <uses-feature
     android:name="android.hardware.sensor.stepcounter"
@@ -38,6 +56,38 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The live recitation, kept running while its screen is up. Swiping the app away ends it. -->
+        <service
+            android:name=".StageService"
+            android:exported="false"
+            android:stopWithTask="true"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Screen live: runs while the phone's screen is being copied into a live. -->
+        <service
+            android:name=".ScreenLiveService"
+            android:exported="false"
+            android:stopWithTask="true"
+            android:foregroundServiceType="mediaProjection|microphone" />
+
+        <!-- Prayer reminders: the alarms, and setting them again when Android has dropped them. -->
+        <receiver
+            android:name=".PrayerAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Plays the azan at a prayer's time, with the app closed too. -->
+        <service
+            android:name=".AzanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- ✅ FIX: add tools:replace to resolve exported conflict -->
         <service

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IslamicNoor launcher icon, made for this app (scripted geometry, no third-party art). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft light behind the star: the "noor". -->
+    <path android:pathData="M14,54a40,40 0 1,0 80,0a40,40 0 1,0 -80,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="54"
+                android:gradientRadius="40">
+                <item android:offset="0" android:color="#8CF3D88A" />
+                <item android:offset="1" android:color="#00F3D88A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Eight-pointed star (Rub el Hizb), gold. -->
+    <path android:pathData="M54,23 L63.08,32.08 L75.92,32.08 L75.92,44.92 L85,54 L75.92,63.08 L75.92,75.92 L63.08,75.92 L54,85 L44.92,75.92 L32.08,75.92 L32.08,63.08 L23,54 L32.08,44.92 L32.08,32.08 L44.92,32.08 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="23"
+                android:endX="54"
+                android:endY="85">
+                <item android:offset="0" android:color="#FFEDCB74" />
+                <item android:offset="1" android:color="#FFB5872C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M54,28 L61.62,35.62 L72.38,35.62 L72.38,46.38 L80,54 L72.38,61.62 L72.38,72.38 L61.62,72.38 L54,80 L46.38,72.38 L35.62,72.38 L35.62,61.62 L28,54 L35.62,46.38 L35.62,35.62 L46.38,35.62 Z"
+        android:strokeColor="#730B3D2E"
+        android:strokeWidth="0.9" />
+    <!-- Crescent and two small stars. -->
+    <path android:fillColor="#FF0B3D2E" android:pathData="M50.27,40.55 A14,14 0 1,0 64.67,59.25 A11.8,11.8 0 0,1 50.27,40.55 Z" />
+    <path android:fillColor="#FF0B3D2E" android:pathData="M62.2,41.6 L63.12,45.28 L66.8,46.2 L63.12,47.12 L62.2,50.8 L61.28,47.12 L57.6,46.2 L61.28,45.28 Z" />
+    <path android:fillColor="#FF0B3D2E" android:pathData="M66,52.7 L66.49,54.51 L68.3,55 L66.49,55.49 L66,57.3 L65.51,55.49 L63.7,55 L65.51,54.51 Z" />
+</vector>

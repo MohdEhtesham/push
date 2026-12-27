@@ -9,6 +9,7 @@ import com.facebook.react.ReactNativeHost
 import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
+import com.facebook.react.modules.i18nmanager.I18nUtil
 
 // 👇 ADD THIS IMPORT
 import com.ehtesham.StepCounterPackage
@@ -22,6 +23,14 @@ class MainApplication : Application(), ReactApplication {
               // Manually add packages that aren't autolinked:
               // 👇 ADD THIS LINE
               add(StepCounterPackage())
+              add(QiblaCompassPackage())
+              add(KeepAwakePackage())
+              add(RecitationPlayerPackage())
+              add(LiveStreamPackage())
+              add(StageServicePackage())
+              add(VoicePackage())
+              add(PrayerAlarmPackage())
+              add(PicturePackage())
             }
 
         override fun getJSMainModuleName(): String = "index"
@@ -35,6 +44,11 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    // The app mirrors its own layout for Urdu/Arabic, so keep React Native from also
+    // flipping everything when the phone itself is set to an RTL language.
+    I18nUtil.instance.allowRTL(applicationContext, false)
+    // A live cut short (the app killed or crashed) may have left Do Not Disturb on.
+    QuietMode.restore(this)
     loadReactNative(this)
   }
 }
